@@ -9,8 +9,7 @@
     "require": {},
     "autoload": {
         "psr-4": {
-            "App\\Models\\": "models/",
-            "App\\Controllers\\": "controllers/"
+            "App\\": "src/"
         },
         "files": ["helper/fonction.php"]
     }

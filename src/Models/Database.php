@@ -17,7 +17,7 @@ class Database
             $config = require __DIR__ . '/../config/config.php';
 
             $dsn = "mysql:host={$config['host']};port={$config['port']};"
-                 . "dbname={$config['dbname']};charset={$config['charset']}";
+                . "dbname={$config['dbname']};charset={$config['charset']}";
 
             try {
                 self::$instance = new PDO($dsn, $config['user'], $config['password'], [

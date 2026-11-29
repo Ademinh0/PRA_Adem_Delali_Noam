@@ -1,5 +1,5 @@
 <?php
-namespace App\Config;
+
 return [
     'host'     => 'localhost',
     'port'     => 3306,
