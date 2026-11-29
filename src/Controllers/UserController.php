@@ -1,10 +1,12 @@
 <?php
 // login(), logout(), index() (liste des comptes), delete()
+// page404()
 
 
 namespace App\Controllers;
 
 use App\Models\UserModel;
+require_once __DIR__ . '/../Helper/fonction.php';
 
 class UserController
 {
@@ -60,6 +62,14 @@ class UserController
         . '<a href="/logout">Déconnexion</a>'; 
           
         
+    }
+
+    public function page404(): void
+    {
+        http_response_code(404);
+        render('errors/404', [
+            'titre' => 'Page introuvable'
+        ]);
     }
 }
 

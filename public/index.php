@@ -16,5 +16,5 @@ match ($url) {
     'login'              => $userController->login(),
     'logout'             => $userController->logout(),
     'admin/reservations' => $userController->tableauDeBord(),
-    default               => page404(),
+    default               => $userController->page404()
 };
