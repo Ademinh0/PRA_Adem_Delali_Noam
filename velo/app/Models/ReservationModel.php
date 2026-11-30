@@ -37,33 +37,29 @@ class ReservationModel
 
 
     // Enregistre une nouvelle réservation.
-    public function create(int $userId, int $bikeId, string $startDate, string $endDate): int|false
-    {
+    public function create(int $userId, int $bikeId, string $startDate, string $endDate){
         // On récupère la connexion PDO.
         $pdo = Database::getInstance()->getConnexion();
 
         // On vérifie que le vélo est disponible.
-        $sql = "SELECT bike_id
-                FROM bikes
-                WHERE bike_id = :bike_id
-                AND availability = 1";
-
+        $sql = "SELECT bike_id FROM bikes WHERE bike_id = :bike_id AND availability = 1";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':bike_id', $bikeId, PDO::PARAM_INT);
         $stmt->execute();
 
         // Si le vélo n'est pas disponible, on arrête.
         if (!$stmt->fetch()) {
-            return false;
+        return false;
         }
 
         // On vérifie si le vélo est déjà réservé sur cette période.
-        $sql = "SELECT res_num
-                FROM reservations
-                WHERE bike_id = :bike_id
-                AND status IN ('pending', 'accepted')
-                AND start_date < :end_date
-                AND end_date > :start_date";
+        $sql = "SELECT 1 
+        FROM reservations
+        WHERE bike_id = :bike_id
+        AND status = 'accepted' /* si le status est accepté alors le vélo est reservé  */
+        AND start_date < :end_date /* la réservation deja en cours commence avant la fin de la période demandée. */
+        AND end_date > :start_date"; /*si la réservation  se termine après le debut de la période demandée. */
+        /* si une réservation deja en place se termine au moment où la nouvelle commence il n'y a pas de probleme*/
 
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':bike_id', $bikeId, PDO::PARAM_INT);
@@ -71,16 +67,14 @@ class ReservationModel
         $stmt->bindValue(':start_date', $startDate, PDO::PARAM_STR);
         $stmt->execute();
 
-        // Si une réservation existe déjà, on refuse.
-        if ($stmt->fetch()) {
+        // Si fetch me retourne une ligne alors une réservations est deja faite donc on renvoie false sur la nvl reservation 
+        if ($stmt->fetch() ) {
             return false;
         }
 
         // On ajoute la nouvelle réservation.
-        $sql = "INSERT INTO reservations
-                (user_id, bike_id, start_date, end_date, status)
-                VALUES
-                (:user_id, :bike_id, :start_date, :end_date, 'pending')";
+        $sql = "INSERT INTO reservations (user_id, bike_id, start_date, end_date, status)
+        VALUES (:user_id, :bike_id, :start_date, :end_date, 'pending')" ;// on attends que la reservation soit accepté par quelqun 
 
         $stmt = $pdo->prepare($sql);
 

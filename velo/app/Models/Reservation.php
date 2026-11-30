@@ -2,10 +2,11 @@
 namespace App\Models;
 
 class Reservation{
+    private int $bike_id;
     private int $res_num;
     private int $res_date;
-    private int $end_date;
-    private int $start_date;
+    private string  $end_date;
+    private string $start_date;
 
 
     /**

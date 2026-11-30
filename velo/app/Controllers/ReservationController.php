@@ -1,7 +1,6 @@
 <?php
 namespace App\Controllers;
 use App\Models\BikeModel;
-use DateTimeImmutable;
 use App\Models\ReservationModel;
 
 class ReservationController
@@ -48,46 +47,32 @@ class ReservationController
         // On récupère les informations du formulaire.
         $erreur = '';// message d'erreur qu'on réutilisera plus tard
 
-        $bikeId = $_POST['bike_id'] ?? 0;
+        $bikeId = $_POST['bike_id'] ?? $_GET['bike_id'] ?? 0; 
+        // je rajoute $_GET comme ca on peut récuperer le vélo choisi depuis l'accueil avec son ID meme avant l'envoi du formulaire.
 
-        $startInput = $_POST['start_date'] ?? '';
-        $endInput = $_POST['end_date'] ?? '';
+        $startInput = $_POST['start_date'] ?? ''; // recuperer depuis le forumalaire
+        $endInput = $_POST['end_date'] ?? ''; // recuperer depuis le forumalaire
 
         // On vérifie si le formulaire a été envoyé.
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-            // On transforme les dates en dates PHP.
-            $startDate = DateTimeImmutable::createFromFormat(
-                'Y-m-d\TH:i',
-                $startInput
-            );
-
-            $endDate = DateTimeImmutable::createFromFormat(
-                'Y-m-d\TH:i',
-                $endInput
-            );
+            // On transforme les dates en nombres pour pouvoir les comparer.
+            $startDate = strtotime($startInput);
+            $endDate = strtotime($endInput);
 
             // On vérifie que les dates sont correctes.
-            if (
-                $bikeId <= 0 || !$startDate || !$endDate || $startDate->format('Y-m-d\TH:i') !== $startInput  || $endDate->format('Y-m-d\TH:i') !== $endInput
-            ) {
-
-                $erreur = 'Choisissez un vélo et des dates valides.';
-
+            if ( $bikeId <= 0 || $startDate === false || $endDate === false || date('Y-m-d\TH:i', $startDate) !== $startInput || date('Y-m-d\TH:i', $endDate) !== $endInput){
+            $erreur = 'Choisissez un vélo et des dates valides.';
             }
 
             // La date de début ne doit pas être dans le passé.
-            elseif ($startDate <= new DateTimeImmutable()) {
-
-                $erreur = 'Veuillez insérer une bonne date de début';
-
+            elseif ($startDate <= time()) {
+            $erreur = 'Veuillez choisir une date de début valide.';
             }
 
             // La date de fin doit être après la date de début.
             elseif ($endDate <= $startDate) {
-
-                $erreur = 'Veuillez insérer une bonne date de fin ';
-
+            $erreur = 'Veuillez choisir une date de fin valide.';
             }
 
             else {
@@ -98,23 +83,15 @@ class ReservationController
                 // On demande au modèle d'enregistrer la réservation.
                 $reservationModel = new ReservationModel();
 
-                $reservationId = $reservationModel->create(
-                    $userId,
-                    $bikeId,
-                    $startDate->format('Y-m-d'),
-                    $endDate->format('Y-m-d')
-                );
+                //
+                $reservationId = $reservationModel->create( $userId, $bikeId, date('Y-m-d H:i:s', $startDate), date('Y-m-d H:i:s', $endDate));
 
                 // Si false est retourné, le vélo n'est pas disponible.
                 if ($reservationId === false) {
-
                     $erreur = 'Ce vélo est déjà réservé sur cette période.';
-
                 } else {
-
-                    // On conserve le numéro pour l'afficher sur la confirmation.
+                    // On conserve le numéro pour l'afficher sur le message de confirmation après
                     $_SESSION['reservation_confirmation'] = $reservationId;
-
                     // On redirige vers la page de confirmation.
                     header('Location: index.php?page=reservation/confirmation');
                     exit;
@@ -145,9 +122,6 @@ class ReservationController
 
         // On récupère le numéro de réservation enregistré dans la session.
         $reservationId = $_SESSION['reservation_confirmation'] ?? null;
-
-        // On supprime le numéro de la session après récupération.
-        unset($_SESSION['reservation_confirmation']);
 
         // Si aucune réservation n'existe, on retourne à l'accueil.
         if (!$reservationId) {

@@ -21,7 +21,7 @@
 
     <form method="post" action="index.php?page=reservation">
 
-        <!-- Choix du vélo. -->
+        <!-- choix du velo -->
         <label for="bike_id">Choisir un vélo :</label>
 
         <select name="bike_id" id="bike_id" required>
@@ -44,40 +44,20 @@
         </select>
 
 
-        <!-- Choix de la date de début. -->
+        <!-- choix de la date de début -->
         <label for="start_date">Date de début :</label>
+        <input type="datetime-local" name="start_date required">
 
-        <input
-            type="datetime-local",id="start_date"
-            name="start_date"
-            min="<?= $minimumDate ?>"
-            value="<?= $startInput ?>"
-            required
-        >
-
-
-        <!-- Choix de la date de fin. -->
+        <!-- choix de la date de fin -->
         <label for="end_date">Date de fin :</label>
-
-        <input
-            type="datetime-local"
-            id="end_date"
-            name="end_date"
-            min="<?= $minimumDate?>"
-            value="<?=$endInput?>"
-            required
-        >
+       <input type="datetime-local" name="end_date required">
 
 
-        <!-- Envoi du formulaire. -->
-        <button type="submit">
-            Confirmer ma demande
-        </button>
-
+        <!-- bouton d'envoie -->
+        <button type="submit"> Confirmer ma demande </button>
     </form>
 
 <?php endif; ?>
-
 
 <p>
     <a href="index.php?page=bikes">Retour à l'accueil</a>
