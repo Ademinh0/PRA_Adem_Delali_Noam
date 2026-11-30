@@ -22,6 +22,10 @@ class UserController
                 $_SESSION['login']   = $user['login'];
                 $_SESSION['role']    = $user['role'];
 
+                // On stocke également le prénom et le nom pour les afficher dans la page acceuil .
+                $_SESSION['firstname'] = $user['firstname'];
+                $_SESSION['lastname'] = $user['lastname'];
+
             // Seuls les employés et les administrateurs peuvent accéder au tableau de bord.
             // On vérifie le mot de passe avec password_verify().
            if ( $user && password_verify($motDePasse, $user['password'])) {

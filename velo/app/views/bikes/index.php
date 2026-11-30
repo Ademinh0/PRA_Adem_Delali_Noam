@@ -1,6 +1,22 @@
 <h1>Nos vélos disponibles</h1>
 
-<a href="index.php?page=login">Se connecter</a>
+<?php if (isset($_SESSION['user_id'])):  // on appelle le nom et le prénom de la personne connecté qui sont stockes dans la session ?>
+   <p>
+        Bonjour
+        <?= $_SESSION['firstname'] ?>
+        <?= $_SESSION['lastname'] ?>
+    </p>
+
+    <!-- se déconnecter. -->
+    <a href="index.php?page=logout">Se déconnecter</a>
+
+<?php else: ?>
+
+    <!-- Si personne n'est connecté, on propose la connexion. -->
+    <a href="index.php?page=login">Se connecter</a>
+
+<?php endif; ?>
+
 
 
 <?php if (empty($velos)): ?>

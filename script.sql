@@ -51,8 +51,8 @@ INSERT INTO users (firstname, lastname, login, password, role) VALUES
 - Login : admin
 - Mdp: : Admin123!
 
--Login: 
-mdp:  */
+-Login: marie.dupont 
+mdp: Admin123! */
 
 INSERT INTO bikes (registration_number, availability, photo) VALUES
 ('VEL-001', 1, 'velo1.jpg'),
