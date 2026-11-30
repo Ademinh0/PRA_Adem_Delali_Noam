@@ -1,18 +1,20 @@
 <?php
 namespace App\Models;
-
+use PDO;
+use PDOException;
 // accès BDD / findByLogin()
 
 class UserModel
 {
     public function findByLogin(string $login)
     {
-        $pdo = Database::getInstance();
+        $pdo = Database::getInstance()->getConnexion();
 
         $sql = 'SELECT * FROM users WHERE login = :login';
 
         $stmt = $pdo->prepare($sql);
-        $stmt->execute(['login' => $login]);
+        $stmt->bindValue(':login', $login, PDO::PARAM_STR);
+        $stmt->execute();
 
         return $stmt->fetch(); // on renvoie la ligne sous forme de tableau ou false si login n'existe pas
     }
@@ -20,7 +22,7 @@ class UserModel
     // Récupère tous les infos du comptes sans afficher le mots de passe.
     public function findAll(): array
     {
-        $pdo = Database::getInstance();
+        $pdo = Database::getInstance()->getConnexion();
 
         $sql = 'SELECT user_id, firstname, lastname, login, role
                 FROM users
@@ -32,7 +34,7 @@ class UserModel
     // Supprime un compte utilisateur.
     public function delete(int $userId): bool
     {
-        $pdo = Database::getInstance();
+        $pdo = Database::getInstance()->getConnexion();
 
         $pdo->beginTransaction();
 
@@ -43,13 +45,15 @@ class UserModel
             $sql = 'DELETE FROM reservations WHERE user_id = :user_id';
 
             $stmt = $pdo->prepare($sql);
-            $stmt->execute(['user_id' => $userId]);
+            $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);
+            $stmt->execute();
 
             // On supprime ensuite le compte utilisateur.
             $sql = 'DELETE FROM users WHERE user_id = :user_id';
 
             $stmt = $pdo->prepare($sql);
-            $stmt->execute(['user_id' => $userId]);
+            $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);
+            $stmt->execute();
 
             $supprime = $stmt->rowCount() > 0;
 
@@ -57,10 +61,9 @@ class UserModel
 
             return $supprime;
 
-        } catch (\Throwable $e) {
+        } catch (PDOException $e) {
 
-            // En cas d'erreur, on annule les suppressions.
-            $pdo->rollBack();
+            echo "erreur : " . $e->getMessage();
 
             throw $e;
         }

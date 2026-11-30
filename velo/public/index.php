@@ -2,6 +2,7 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
+
 use App\Controllers\UserController;
 use App\Controllers\BikeController;
 use App\Controllers\ReservationController;
@@ -12,7 +13,7 @@ $userController = new UserController();
 $bikeController = new BikeController();
 $reservationController = new ReservationController();
 
-// On récupère la page demandée.
+// On récupère la page demandée sinon envoyé automatiquement a l'acceuil ( bikes).
 $page = $_GET['page'] ?? 'bikes';
 
 // On utilise match() pour appeler le bon contrôleur.
@@ -26,6 +27,8 @@ match ($page) {
     'admin/velos/ajouter'          => $bikeController->create(),// ajout d'un vélo pour les admins 
     'admin/comptes'                => $userController->index(),// Afficher les comptes
     'admin/comptes/supprimer'      => $userController->delete(),// Supprimer un compte
+    'reservation' => $reservationController->create(),// Formulaire de réservation
+    'reservation/confirmation' => $reservationController->confirmation(),// Confirmation de réservation
     default                        => page404(),// page erreur 
 };
 

@@ -17,34 +17,39 @@ class UserController
 
             $userModel = new UserModel();
             $user = $userModel->findByLogin($login);
-
-            // Seuls les employés et les administrateurs peuvent accéder au tableau de bord.
-            // On vérifie le mot de passe avec password_verify().
-            if (
-                $user
-                && ($user['role'] === 'employee' || $user['role'] === 'admin')
-                && password_verify($motDePasse, $user['password'])
-            ) {
-                // On stocke dans la session les informations de la personne connectée.
+            // On stocke dans la session les informations de la personne connectée pour éviter la reconnexion au changement de page.
                 $_SESSION['user_id'] = $user['user_id'];
                 $_SESSION['login']   = $user['login'];
                 $_SESSION['role']    = $user['role'];
 
-                header('Location: index.php?page=admin/reservations');
-                exit;
-            }
+            // Seuls les employés et les administrateurs peuvent accéder au tableau de bord.
+            // On vérifie le mot de passe avec password_verify().
+           if ( $user && password_verify($motDePasse, $user['password'])) {
+                
 
-            $erreur = 'Login ou mot de passe incorrect';
-        }
+                // Si c'est un user( client ), on retourne à l'accueil.
+                if ($user['role'] === 'user') {
 
-        render(
+                header('Location: index.php?page=bikes');
+
+                } else {
+    // Sinon, on ouvre le tableau de bord.
+    header('Location: index.php?page=admin/reservations');
+
+}
+
+            exit;
+            }}
+
+            // on charge la vue 
+            render(
             'users/login',
             [
                 'erreur' => $erreur,
                 'title' => 'Connexion'
             ]
-        );
-    }
+            );
+        } 
     
     
     public function logout(): void

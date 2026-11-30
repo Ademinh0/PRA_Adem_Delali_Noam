@@ -35,8 +35,7 @@ class BikeController
         }
 
 
-        
-        render(
+         render(
             'bikes/form',
             [
                 'erreur' => $erreur,
@@ -54,11 +53,11 @@ class BikeController
     $velos = $bikeModel->findAvailable();
 
     render(
-        'bikes/index',
-        [
-            'velos' => $velos,
-            'title' => 'Nos vélos disponibles'
-        ]
+    'bikes/index',
+    [
+        'velos' => $velos,
+        'title' => 'Nos vélos disponibles'
+    ]
     );
 }
 

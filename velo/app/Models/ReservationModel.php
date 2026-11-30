@@ -1,12 +1,13 @@
 <?php
 namespace App\Models;
+use PDO;
 
 class ReservationModel
 {
     // Récupère les réservations en attente de traitement.
     public function findPending(): array
     {
-        $pdo = Database::getInstance();
+      $pdo = Database::getInstance()->getConnexion(); // on récupere la connexion PDO dans l'objet on va le reutiliser partout pour chaque methode 
 
         $sql = "SELECT *
                 FROM reservations r
@@ -21,7 +22,7 @@ class ReservationModel
     // Récupère toutes les réservations pour l'administrateur.
     public function findAll(): array
     {
-        $pdo = Database::getInstance();
+        $pdo = Database::getInstance()->getConnexion();
 
         $sql = "SELECT *
                 FROM reservations r
@@ -32,6 +33,67 @@ class ReservationModel
         return $pdo->query($sql)->fetchAll();
     }
 
+
+
+    // Enregistre une nouvelle réservation.
+    public function create(int $userId, int $bikeId, string $startDate, string $endDate): int|false
+    {
+        // On récupère la connexion PDO.
+        $pdo = Database::getInstance()->getConnexion();
+
+        // On vérifie que le vélo est disponible.
+        $sql = "SELECT bike_id
+                FROM bikes
+                WHERE bike_id = :bike_id
+                AND availability = 1";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':bike_id', $bikeId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // Si le vélo n'est pas disponible, on arrête.
+        if (!$stmt->fetch()) {
+            return false;
+        }
+
+        // On vérifie si le vélo est déjà réservé sur cette période.
+        $sql = "SELECT res_num
+                FROM reservations
+                WHERE bike_id = :bike_id
+                AND status IN ('pending', 'accepted')
+                AND start_date < :end_date
+                AND end_date > :start_date";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':bike_id', $bikeId, PDO::PARAM_INT);
+        $stmt->bindValue(':end_date', $endDate, PDO::PARAM_STR);
+        $stmt->bindValue(':start_date', $startDate, PDO::PARAM_STR);
+        $stmt->execute();
+
+        // Si une réservation existe déjà, on refuse.
+        if ($stmt->fetch()) {
+            return false;
+        }
+
+        // On ajoute la nouvelle réservation.
+        $sql = "INSERT INTO reservations
+                (user_id, bike_id, start_date, end_date, status)
+                VALUES
+                (:user_id, :bike_id, :start_date, :end_date, 'pending')";
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $stmt->bindValue(':bike_id', $bikeId, PDO::PARAM_INT);
+        $stmt->bindValue(':start_date', $startDate, PDO::PARAM_STR);
+        $stmt->bindValue(':end_date', $endDate, PDO::PARAM_STR);
+        $stmt->execute();
+
+        // On récupère le numéro unique de la réservation.
+        return (int) $pdo->lastInsertId();
+    }
+
+
     // Modifie le statut d'une réservation.
     public function updateStatus(int $resNum, string $status): bool
     {
@@ -40,7 +102,7 @@ class ReservationModel
             return false;
         }
 
-        $pdo = Database::getInstance();
+        $pdo = Database::getInstance()->getConnexion();
 
         $sql = "UPDATE reservations
                 SET status = :status
@@ -48,10 +110,9 @@ class ReservationModel
 
         $stmt = $pdo->prepare($sql);
 
-        $stmt->execute([
-            'status' => $status,
-            'res_num' => $resNum
-        ]);
+        $stmt->bindValue(':status', $status, PDO::PARAM_STR);
+        $stmt->bindValue(':res_num', $resNum, PDO::PARAM_INT);
+        $stmt->execute();
 
         return $stmt->rowCount() > 0;
     }
@@ -59,13 +120,15 @@ class ReservationModel
     // Supprime une réservation grâce à son numéro.
     public function delete(int $resNum): bool
     {
-        $pdo = Database::getInstance();
+        $pdo = Database::getInstance()->getConnexion();
 
         $sql = 'DELETE FROM reservations WHERE res_num = :res_num';
 
         $stmt = $pdo->prepare($sql);
-        $stmt->execute(['res_num' => $resNum]);
+        $stmt->bindValue(':res_num', $resNum, PDO::PARAM_INT);
+        $stmt->execute();
 
         return $stmt->rowCount() > 0;
     }
 }
+

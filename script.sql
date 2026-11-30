@@ -49,7 +49,10 @@ INSERT INTO users (firstname, lastname, login, password, role) VALUES
 ('Emma',   'Petit',   'emma.petit', '$2y$12$JOjTP7a1M85yn5aqTQQXdOPI/PxgxlVkIgw18NwSWaVDependBhUq', 'user');
 /* Identifiants de démonstration :
 - Login : admin
-- Mot de passe : Admin123!*/
+- Mdp: : Admin123!
+
+-Login: 
+mdp:  */
 
 INSERT INTO bikes (registration_number, availability, photo) VALUES
 ('VEL-001', 1, 'velo1.jpg'),
@@ -65,3 +68,7 @@ INSERT INTO reservations (user_id, bike_id, start_date, end_date, status) VALUES
 (6, 3, '2026-12-05', '2026-12-07  ', 'pending'),
 (4, 2, '2026-11-28', '2026-11-29  ', 'accepted'),
 (5, 4, '2026-11-26', '2026-11-27  ', 'rejected');
+
+SELECT bike_id, registration_number, availability
+FROM bikes
+WHERE availability =1;
