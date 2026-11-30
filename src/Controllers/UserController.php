@@ -29,7 +29,7 @@ class UserController
                 $_SESSION['login']   = $user['login'];
                 $_SESSION['role']    = $user['role'];
 
-                header('Location: admin/reservations'); // redirection tableau de bord 
+                header('Location: /admin/reservations'); // redirection tableau de bord 
                 render(
                     'users/login',
                     [
@@ -43,7 +43,7 @@ class UserController
             $erreur = 'Login ou mot de passe incorrect';
         }
 
-   
+
         
     }
 
@@ -60,16 +60,17 @@ class UserController
         // montrer qui est connécté a la session 
         echo 'Connecté : ' . ($_SESSION['login'])  . ' (' . $_SESSION['role'] . ') '   
         . '<a href="/logout">Déconnexion</a>'; 
-          
+
         
     }
 
-    public function page404(): void
-    {
-        http_response_code(404);
-        render('errors/404', [
-            'titre' => 'Page introuvable'
-        ]);
-    }
+    // lorsqu'on entre un URL inconnu
+    // public function page404(): void
+    // {
+    //     http_response_code(404);
+    //     render('errors/404', [
+    //         'title' => 'Page introuvable'
+    //     ]);
+    // }
 }
 

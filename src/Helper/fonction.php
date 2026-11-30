@@ -28,9 +28,9 @@ function exigerConnexion(): void
         }
     }
 
-// page erreur 
-function page404(): void
-{
-    http_response_code(404);
-    echo 'Page introuvable';
-}
+// page erreur (dans le UserController)
+// function page404(): void
+// {
+//     http_response_code(404);
+//     echo 'Page introuvable';
+// }
