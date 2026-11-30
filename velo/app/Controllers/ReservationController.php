@@ -84,13 +84,13 @@ class ReservationController
                 $reservationModel = new ReservationModel();
 
                 //
-                $reservationId = $reservationModel->create( $userId, $bikeId, date('Y-m-d H:i:s', $startDate), date('Y-m-d H:i:s', $endDate));
+                $reservationId = $reservationModel->create( $userId, $bikeId, date('Y-m-d', $startDate), date('Y-m-d', $endDate));
 
                 // Si false est retourné, le vélo n'est pas disponible.
                 if ($reservationId === false) {
                     $erreur = 'Ce vélo est déjà réservé sur cette période.';
                 } else {
-                    // On conserve le numéro pour l'afficher sur le message de confirmation après
+                    // On conserve le numéro pour l'afficher sur le message de confirmation dans la view
                     $_SESSION['reservation_confirmation'] = $reservationId;
                     // On redirige vers la page de confirmation.
                     header('Location: index.php?page=reservation/confirmation');
