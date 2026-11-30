@@ -26,10 +26,11 @@ class ReservationModel
 
         $sql = "SELECT *
                 FROM reservations r
-                JOIN users u ON r.user_id = u.user_id
-                JOIN bikes b ON r.bike_id = b.bike_id
+                JOIN users u 
+                ON r.user_id = u.user_id
+                JOIN bikes b 
+                ON r.bike_id = b.bike_id
                 ORDER BY r.start_date ASC";
-
         return $pdo->query($sql)->fetchAll();
     }
 
@@ -114,7 +115,7 @@ class ReservationModel
         $stmt->bindValue(':res_num', $resNum, PDO::PARAM_INT);
         $stmt->execute();
 
-        return $stmt->rowCount() > 0;
+        return $stmt->rowCount() > 0; //on vérifie qu'au moins une ligne a été changer avec rowcount()
     }
 
     // Supprime une réservation grâce à son numéro.
@@ -128,7 +129,7 @@ class ReservationModel
         $stmt->bindValue(':res_num', $resNum, PDO::PARAM_INT);
         $stmt->execute();
 
-        return $stmt->rowCount() > 0;
+        return $stmt->rowCount() > 0; // on vérifie qu'au moins une ligne a été delete avec rowcount()
     }
 }
 

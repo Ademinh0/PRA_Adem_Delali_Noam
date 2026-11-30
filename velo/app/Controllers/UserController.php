@@ -79,7 +79,7 @@ public function index(): void
     $users = $userModel->findAll();
 
     $message = $_SESSION['message'] ?? '';
-    unset($_SESSION['message']);
+    unset($_SESSION['message']); // en le supprimant de la session on ne le fais afficher qu'1 seule fois 
 
     render(
         'users/index',

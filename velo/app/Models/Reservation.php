@@ -3,9 +3,9 @@ namespace App\Models;
 
 class Reservation{
     private int $res_num;
-    private string $res_date;
-    private string $end_date;
-    private string $start_date;
+    private int $res_date;
+    private int $end_date;
+    private int $start_date;
 
 
     /**
