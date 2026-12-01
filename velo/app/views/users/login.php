@@ -1,8 +1,8 @@
 
-<h1>Connexion</h1>
+<h1><?= $titre ?></h1>
 
 <?php if ($erreur !== ''): ?>
-    <p><?= ($erreur) ?></p>
+    <p><?= $erreur ?></p>
 <?php endif; ?>
 
 <form method="post" action="index.php?page=login">
