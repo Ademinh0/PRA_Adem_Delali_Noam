@@ -1,10 +1,27 @@
 <h1>Réservations</h1>
 
 <p>
-    <a href="index.php?page=admin/velos/ajouter">Ajouter un vélo</a> |
-    <a href="index.php?page=admin/comptes">Gestion des comptes</a> |
-    <a href="index.php?page=logout">Déconnexion</a>
+    <a href="index.php?page=admin/velos/ajouter">Ajouter un vélo |</a> |
+    <a href="index.php?page=admin/comptes">Gestion des comptes |</a> 
+    <a href="index.php?page=logout">Déconnexion |</a>
+    <a href="index.php?page=bikes">Retour à l'accueil</a>
 </p>
+
+<!-- Recherche d'une reserv -->
+<form method="get" action="index.php">
+    <input type="hidden" name="page" value="admin/reservations">
+    <label for="recherche">Rechercher une réservation :</label>
+
+    <input type="text" id="recherche" name="recherche" placeholder="Veuillez entrer un nom, un vélo ou un numéro" value="<?= $recherche ?>"
+    >
+
+    <button type="submit">Rechercher</button>
+
+    <?php if ($recherche !== ''): ?>
+        <a href="index.php?page=admin/reservations">Réinitialiser</a>
+    <?php endif; ?>
+
+</form>
 
 <?php // message après une acton validée, refusée, supprimée ?>
 <?php if (!empty($message)): ?>

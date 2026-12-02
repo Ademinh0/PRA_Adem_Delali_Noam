@@ -10,17 +10,19 @@ class ReservationController
         exigerEmploye();
 
         $reservationModel = new ReservationModel();
+        $recherche = $_GET['recherche'] ?? '';
 
         // L'administrateur voit toutes les réservations.
         // L'employé voit uniquement les réservations en attente.
         if ($_SESSION['role'] === 'admin') {
-            $reservations = $reservationModel->findAll();
+            $reservations = $reservationModel->findAll($recherche);
         } else {
-            $reservations = $reservationModel->findPending();
+            $reservations = $reservationModel->findPending($recherche);
         }
 
         // Récupération du message après une action.
         $message = $_SESSION['message'] ?? '';
+        // puis on le supprime pour qu'il se n'affiche qu'une seule fois 
         unset($_SESSION['message']);
 
         render(
@@ -28,7 +30,8 @@ class ReservationController
             [
                 'reservations' => $reservations,
                 'message' => $message,
-                'title' => 'Réservations'
+                'title' => 'Réservations',
+                'recherche' => $recherche
             ]
         );
     }
@@ -84,7 +87,7 @@ class ReservationController
                 $reservationModel = new ReservationModel();
 
                 //
-                $reservationId = $reservationModel->create( $userId, $bikeId, date('Y-m-d', $startDate), date('Y-m-d', $endDate));
+                $reservationId = $reservationModel->create( $userId, $bikeId, date('Y-m-d H:i:s', $startDate), date('Y-m-d H:i:s', $endDate));
 
                 // Si false est retourné, le vélo n'est pas disponible.
                 if ($reservationId === false) {

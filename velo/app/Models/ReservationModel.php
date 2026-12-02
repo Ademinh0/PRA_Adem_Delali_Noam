@@ -5,11 +5,14 @@ use PDO;
 class ReservationModel
 {
     // Récupère les réservations en attente de traitement.
-    public function findPending(): array
+    public function findPending(string $recherche = ''): array
     {
       $pdo = Database::getInstance()->getConnexion(); // on récupere la connexion PDO dans l'objet on va le reutiliser partout pour chaque methode 
-
-        $sql = "SELECT *
+         
+      if ( $recherche === ''){  
+       
+        //un findPending normal si aucune recherche est effectué on affiche toutes les resercation en attente de validation
+       $sql = "SELECT *
                 FROM reservations r
                 JOIN users u ON r.user_id = u.user_id
                 JOIN bikes b ON r.bike_id = b.bike_id
@@ -17,13 +20,45 @@ class ReservationModel
                 ORDER BY r.start_date ASC"; /* de la plus proche a la plus lointaine */
 
         return $pdo->query($sql)->fetchAll();
+    
     }
+             // Si une recherche est effectuée on affiche les réservations en attente correspondant au numéro, au prénom, au nom ou à l’immatriculation.
+            $sql = "SELECT *
+            FROM reservations r
+            JOIN users u ON r.user_id = u.user_id
+            JOIN bikes b ON r.bike_id = b.bike_id
+            WHERE r.status = 'pending'
+            AND (r.res_num LIKE :numero
+            OR u.firstname LIKE :prenom
+            OR u.lastname LIKE :nom
+            OR b.registration_number LIKE :velo)
+            ORDER BY r.start_date ASC";
+
+            $stmt = $pdo->prepare($sql);
+
+            $mot = '%' . $recherche . '%';
+
+            $stmt->bindValue(':numero', $mot, PDO::PARAM_STR);
+            $stmt->bindValue(':prenom', $mot, PDO::PARAM_STR);
+            $stmt->bindValue(':nom', $mot, PDO::PARAM_STR);
+            $stmt->bindValue(':velo', $mot, PDO::PARAM_STR);
+
+            $stmt->execute();
+
+            return $stmt->fetchAll();
+}   
+
+
+      
 
     // Récupère toutes les réservations pour l'administrateur.
-    public function findAll(): array
+    public function findAll(string $recherche = ''): array
     {
-        $pdo = Database::getInstance()->getConnexion();
+          $pdo = Database::getInstance()->getConnexion();
+         // Si aucune recherche n'est effectuée.
+    if ($recherche === '') {
 
+        // le findall normal si aucune recherche est éffectué on affiche 
         $sql = "SELECT *
                 FROM reservations r
                 JOIN users u 
@@ -31,7 +66,36 @@ class ReservationModel
                 JOIN bikes b 
                 ON r.bike_id = b.bike_id
                 ORDER BY r.start_date ASC";
+
         return $pdo->query($sql)->fetchAll();
+    }
+
+    //pareil qu'au finPending() si une recherche est effectué on affiche les réservations correspondant au numéro, au prénom, au nom ou à l’immatriculation.
+    // Les tables sont reliées grâce aux identifiants de l’utilisateur et du vélo.
+
+            $sql = "SELECT *
+            FROM reservations r
+            JOIN users u 
+            ON r.user_id = u.user_id
+            JOIN bikes b 
+            ON r.bike_id = b.bike_id
+            WHERE r.res_num LIKE :numero
+            OR u.firstname LIKE :prenom
+            OR u.lastname LIKE :nom
+            OR b.registration_number LIKE :velo";
+
+             $stmt = $pdo->prepare($sql);
+
+            $mot = '%' . $recherche . '%';// Ajoute des jokers pour rechercher le texte n’importe où.
+
+    $stmt->bindValue(':numero', $mot, PDO::PARAM_STR);
+    $stmt->bindValue(':prenom', $mot, PDO::PARAM_STR);
+    $stmt->bindValue(':nom', $mot, PDO::PARAM_STR);
+    $stmt->bindValue(':velo', $mot, PDO::PARAM_STR);
+
+    $stmt->execute();
+
+    return $stmt->fetchAll();
     }
 
 

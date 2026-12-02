@@ -29,10 +29,10 @@
 
     <div>
 
-     <h2><?= htmlspecialchars($velo['registration_number']) ?></h2>
+     <h2><?= $velo['registration_number'] ?></h2>
 
     <?php if (!empty($velo['photo'])): ?>
-    <img src="images/<?= ($velo['photo']) ?>"alt="Photo du vélo">
+    <img class="photo-velo" src="images/<?= ($velo['photo']) ?>" alt="Photo du vélo">
         <?php endif; ?>
 
     <p>Disponibilité : Disponible</p>

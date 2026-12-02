@@ -17,40 +17,35 @@ class UserController
 
             $userModel = new UserModel();
             $user = $userModel->findByLogin($login);
-            // On stocke dans la session les informations de la personne connectée pour éviter la reconnexion au changement de page.
-                $_SESSION['user_id'] = $user['user_id'];
-                $_SESSION['login']   = $user['login'];
-                $_SESSION['role']    = $user['role'];
-
-                // On stocke également le prénom et le nom pour les afficher dans la page acceuil .
-                $_SESSION['firstname'] = $user['firstname'];
-                $_SESSION['lastname'] = $user['lastname'];
 
             // Seuls les employés et les administrateurs peuvent accéder au tableau de bord.
             // On vérifie le mot de passe avec password_verify().
-           if ( $user && password_verify($motDePasse, $user['password'])) {
-                
+            if ($user && password_verify($motDePasse, $user['password'])) {
+                // On stocke les informations de la personne connectée en session.
+                $_SESSION['user_id'] = $user['user_id'];
+                $_SESSION['login'] = $user['login'];
+                $_SESSION['role'] = $user['role'];
+                $_SESSION['firstname'] = $user['firstname'];
+                $_SESSION['lastname'] = $user['lastname'];
 
-                // Si c'est un user( client ), on retourne à l'accueil.
+                // Les clients retournent à l'accueil les autres ouvrent le tableau de bord.
                 if ($user['role'] === 'user') {
-
-                header('Location: index.php?page=bikes');
-
+                    header('Location: index.php?page=bikes');
                 } else {
-    // Sinon, on ouvre le tableau de bord.
-    header('Location: index.php?page=admin/reservations');
-
-}
-
-            exit;
-            }}
+                    header('Location: index.php?page=admin/reservations');
+                }
+                exit;
+            } else {
+                $erreur = 'Identifiants ou mot de passe incorrect';
+            }
+        }
 
             // on charge la vue 
             render(
             'users/login',
             [
                 'erreur' => $erreur,
-                'title' => 'Connexion'
+                'titre' => 'Connexion'
             ]
             );
         } 
@@ -86,7 +81,7 @@ public function index(): void
         [
             'users' => $users,
             'message' => $message,
-            'title' => 'Gestion des comptes'
+            'titre' => 'Gestion des comptes'
         ]
     );
 }

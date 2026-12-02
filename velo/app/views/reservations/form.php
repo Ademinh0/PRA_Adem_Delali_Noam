@@ -46,11 +46,11 @@
 
         <!-- choix de la date de début -->
         <label for="start_date">Date de début :</label>
-        <input type="datetime-local" name="start_date required">
+        <input type="datetime-local" name="start_date" id="start_date" required>
 
         <!-- choix de la date de fin -->
         <label for="end_date">Date de fin :</label>
-       <input type="datetime-local" name="end_date required">
+        <input type="datetime-local" name="end_date" id="end_date" required>
 
 
         <!-- bouton d'envoie -->
