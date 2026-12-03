@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="style.css">
 <h1>Enregistrer un vélo</h1>
 
 <?php if ($erreur !== ''): ?>
@@ -22,9 +23,9 @@
     <button type="submit">Enregistrer</button>
 
 </form>
-<p>
+<nav class="menu-navigation">
 <a href="index.php?page=admin/reservations">Retour aux réservations</a>
-</p>
-<p>
+</nav>
+<nav class="menu-navigation">
 <a href="index.php?page=logout">Déconnexion</a>
-</p>
+</nav>

@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="style.css">
 <h1>Nos vélos disponibles</h1>
 
 <?php if (isset($_SESSION['user_id'])):  // on appelle le nom et le prénom de la personne connecté qui sont stockes dans la session ?>
@@ -8,12 +9,16 @@
     </p>
 
     <!-- se déconnecter. -->
-    <a href="index.php?page=logout">Se déconnecter</a>
+    <nav class="menu-navigation">
+        <a href="index.php?page=logout">Se déconnecter</a>
+    </nav>
 
 <?php else: ?>
 
     <!-- Si personne n'est connecté, on propose la connexion. -->
-    <a href="index.php?page=login">Se connecter</a>
+    <nav class="menu-navigation">
+        <a href="index.php?page=login">Se connecter</a>
+    </nav>
 
 <?php endif; ?>
 
@@ -27,7 +32,7 @@
 
 <?php foreach ($velos as $velo): ?>
 
-    <div>
+    <div class="velo-card">
 
      <h2><?= $velo['registration_number'] ?></h2>
 
@@ -38,9 +43,11 @@
     <p>Disponibilité : Disponible</p>
 
     <!-- On transmet les infos du vélo a la page de réservations. -->
-<a href="index.php?page=reservation&amp;bike_id=<?= (int) $velo['bike_id'] ?>">
-    Réserver ce vélo
-</a>
+<nav class="menu-navigation">
+    <a href="index.php?page=reservation&amp;bike_id=<?= (int) $velo['bike_id'] ?>">
+        Réserver ce vélo
+    </a>
+</nav>
 
         </div>
 

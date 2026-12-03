@@ -1,0 +1,181 @@
+main > div img {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: 260px;
+    margin: 12px auto;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.velo-card a {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    color: white;
+    background-color: #286b4f;
+    text-decoration: none;
+}
+
+.velo-card a:hover {
+    background-color: #1d533d;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #e1e9e3;
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    padding: 13px 10px;
+    color: white;
+    background-color: #28664d;
+    text-align: left;
+}
+
+td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #dce5de;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f3f7f4;
+}
+
+tbody tr:hover {
+    background-color: #e8f2eb;
+}
+
+td form {
+    display: inline-block;
+    margin: 2px;
+}
+
+td button {
+    margin: 2px;
+    padding: 8px 10px;
+}
+
+/* Recherche des réservations */
+main > form[method="get"] {
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #f3f7f4;
+}
+
+/* Menu de navigation */
+
+.menu-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 30px;
+    padding: 15px;
+    background-color: #205b43;
+    border-radius: 12px;
+}
+
+/* Liens du menu */
+
+.menu-navigation a {
+    display: inline-block;
+    padding: 10px 16px;
+    color: #205b43;
+    background-color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.menu-navigation a:hover {
+    background-color: #dcebe1;
+    color: #174630;
+    text-decoration: none;
+}
+
+/* Bouton déconnexion */
+
+.menu-navigation a[href*="logout"] {
+    color: white;
+    background-color: #b94b43;
+}
+
+.menu-navigation a[href*="logout"]:hover {
+    background-color: #963a34;
+}
+
+/* Menu sur téléphone */
+
+@media (max-width: 600px) {
+
+    .menu-navigation {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .menu-navigation a {
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 750px) {
+    main {
+        margin: 12px;
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .velo-card {
+        padding: 14px;
+    }
+
+    .photo-velo,
+.velo-card img,
+main > div img {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: 260px;
+    margin: 12px auto;
+    object-fit: contain;
+}
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 450px) {
+    main {
+        margin: 7px;
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    button {
+        padding: 9px 11px;
+    }
+}

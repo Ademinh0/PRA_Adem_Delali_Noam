@@ -1,4 +1,4 @@
-
+<link rel="stylesheet" href="style.css">
 <h1>Réservation enregistrée</h1>
 
 <p>

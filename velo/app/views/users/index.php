@@ -1,10 +1,10 @@
 
 <h1>Gestion des comptes utilisateurs</h1>
 
-<p>
+<nav class="menu-navigation">
     <a href="index.php?page=admin/reservations">Retour aux réservations</a> |
     <a href="index.php?page=logout">Déconnexion</a>
-</p>
+</nav>
 
 <?php if (!empty($message)): ?>
     <p><?= ($message) ?></p>

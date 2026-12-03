@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="style.css">
 <?php
 
 require __DIR__ . '/../vendor/autoload.php';

@@ -1,4 +1,4 @@
-
+<link rel="stylesheet" href="style.css">
 <h1>Réserver un vélo</h1>
 
 <p>Choisissez un vélo ainsi que les dates de votre réservation</p>
